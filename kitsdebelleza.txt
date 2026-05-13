@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blush Box</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fff;
+    color: #111;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 2rem;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #111;
+  }
+
+  .nav-link {
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.55rem 1.4rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 4rem 1.5rem 3rem;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    line-height: 1.15;
+    margin-bottom: 0.9rem;
+  }
+
+  .hero h1 em { font-style: italic; color: #555; }
+
+  .hero p {
+    font-size: 1rem;
+    color: #666;
+    max-width: 400px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+
+  .hero a {
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .products {
+    padding: 4rem 1.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .products h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-body { padding: 1.3rem; }
+
+  .card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .card-body p {
+    font-size: 0.87rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #111;
+  }
+
+  .price small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: #888;
+    font-weight: 400;
+  }
+
+  .btn-buy {
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .cta {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    background: #111;
+    color: #fff;
+  }
+
+  .cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .cta p { font-size: 0.95rem; color: #aaa; margin-bottom: 2rem; }
+
+  .cta a {
+    background: #fff;
+    color: #111;
+    text-decoration: none;
+    padding: 0.9rem 2.2rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.82rem;
+    color: #aaa;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 1.5rem; right: 1.5rem;
+    background: #111;
+    color: #fff;
+    padding: 0.8rem 1.3rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Blush Box</div>
+  <a href="#pedido" class="nav-link">Pedir ahora</a>
+</nav>
+
+<div class="hero">
+  <h1>Kits de belleza<br><em>para regalar con amor</em></h1>
+  <p>Cajas curadas a mano con los mejores goodies de belleza. Perfectas para ti o para alguien especial.</p>
+  <a href="#productos">Ver productos</a>
+</div>
+
+<section class="products" id="productos">
+  <h2>Nuestras cajas</h2>
+  <div class="cards">
+
+    <div class="card">
+      <img src="e0dbb3a54b220166bb48e386fe5648ed.jpg" alt="Blush Box Premium">
+      <div class="card-body">
+        <h3>Blush Box Premium</h3>
+        <p>Bolsa holográfica con moño rosa, lip gloss, scrunchie de seda, mascara y lima de uñas. Lista para regalar.</p>
+        <div class="card-footer">
+          <div class="price">$50 <small>MXN</small></div>
+          <button class="btn-buy" onclick="addToCart('Blush Box Premium')">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="blusbox.jpg" alt="Mini Kit Color">
+      <div class="card-body">
+        <h3>Mini Kit Color</h3>
+        <p>Pack de 4 mini kits en rosa, azul, verde y morado. Incluye abanico, crema de manos y accesorios a juego.</p>
+        <div class="card-footer">
+          <div class="price">$100 <small>MXN</small></div>
+          <button class="btn-buy" onclick="addToCart('Mini Kit Color')">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta" id="pedido">
+  <h2>¿Lista para pedir?</h2>
+  <p>Escríbenos por WhatsApp y te ayudamos con tu pedido.</p>
+  <a href="https://wa.me/5219XXXXXXXXXX?text=Hola!%20Quiero%20pedir%20una%20Blush%20Box" target="_blank">Escribir por WhatsApp</a>
+</section>
+
+<footer>© 2025 Blush Box — Hecho con amor en México</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  function addToCart(name) {
+    const t = document.getElementById('toast');
+    t.textContent = name + ' agregado ✓';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+</html>
